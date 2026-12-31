@@ -1,0 +1,79 @@
+{
+  "name": "strapi-plugin-aeo-ultimate",
+  "version": "0.1.0",
+  "description": "Score content for AI answers, generate JSON-LD schema, audit pages, and serve llms.txt, sitemap and robots.txt from Strapi.",
+  "license": "MIT",
+  "author": "Tampa Web Technologies Inc",
+  "homepage": "https://aeoultimate.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tampawebtech/aeo-ultimate-strapi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tampawebtech/aeo-ultimate-strapi/issues"
+  },
+  "keywords": ["strapi", "strapi-plugin", "aeo", "seo", "schema", "json-ld", "llms-txt", "sitemap"],
+  "type": "commonjs",
+  "strapi": {
+    "kind": "plugin",
+    "name": "aeo-ultimate",
+    "displayName": "AEO Ultimate",
+    "description": "Score content for AI answers, generate JSON-LD schema, audit pages, and serve llms.txt, sitemap and robots.txt."
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./src/admin/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./src/server/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "strapi-plugin build --minify && node scripts/notices.mjs",
+    "verify": "strapi-plugin verify",
+    "watch:link": "strapi-plugin watch:link",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run verify"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x"
+  },
+  "devDependencies": {
+    "@strapi/design-system": "^2.8.0",
+    "@strapi/icons": "^2.8.0",
+    "@strapi/sdk-plugin": "^6.1.1",
+    "@strapi/strapi": "^5.68.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "domutils": "^4.1.2",
+    "htmlparser2": "^12.0.0",
+    "jsdom": "^31.3.0",
+    "marked": "^18.4.5",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-intl": "6.6.2",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  }
+}
